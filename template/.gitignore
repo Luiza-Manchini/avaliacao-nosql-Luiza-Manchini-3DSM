@@ -2,6 +2,7 @@ node_modules/
 dist/
 .env
 backup/
+.mongodb-data/
 coverage/
 *.log
 .DS_Store
