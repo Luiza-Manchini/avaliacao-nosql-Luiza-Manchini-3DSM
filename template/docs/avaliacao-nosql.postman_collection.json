@@ -1,0 +1,78 @@
+{
+  "info": {
+    "name": "Avaliação NoSQL - Luiza Manchini",
+    "description": "Coleção dos endpoints e filtros exigidos na avaliação prática MongoDB.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:3000" },
+    { "key": "categoriaId", "value": "SUBSTITUA_POR_UMA_CATEGORIA_EXISTENTE" },
+    { "key": "produtoId", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Health",
+      "request": { "method": "GET", "url": "{{baseUrl}}/api/health" },
+      "event": [{ "listen": "test", "script": { "exec": ["pm.test('HTTP 200', () => pm.response.to.have.status(200));", "pm.test('MongoDB conectado', () => pm.expect(pm.response.json().database).to.eql(true));"] } }]
+    },
+    {
+      "name": "Criar produto",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"nome\": \"Monitor Avaliacao\",\n  \"descricao\": \"Monitor Full HD\",\n  \"preco\": 899.9,\n  \"estoque\": 10,\n  \"ativo\": true,\n  \"categoriaId\": \"{{categoriaId}}\",\n  \"tags\": [\"monitor\", \"fullhd\"]\n}" },
+        "url": "{{baseUrl}}/api/products"
+      },
+      "event": [{ "listen": "test", "script": { "exec": ["pm.test('HTTP 201', () => pm.response.to.have.status(201));", "const body = pm.response.json();", "if (body._id) pm.collectionVariables.set('produtoId', body._id);"] } }]
+    },
+    {
+      "name": "Consultar produto por ID",
+      "request": { "method": "GET", "url": "{{baseUrl}}/api/products/{{produtoId}}" },
+      "event": [{ "listen": "test", "script": { "exec": ["pm.test('HTTP 200', () => pm.response.to.have.status(200));"] } }]
+    },
+    {
+      "name": "Listar com paginação",
+      "request": { "method": "GET", "url": "{{baseUrl}}/api/products?page=1&limit=100" },
+      "event": [{ "listen": "test", "script": { "exec": ["pm.test('Limite máximo 50', () => pm.expect(pm.response.json().limit).to.eql(50));"] } }]
+    },
+    {
+      "name": "Filtros - igualdade e intervalo",
+      "request": { "method": "GET", "url": "{{baseUrl}}/api/products?ativo=true&precoMin=100&precoMax=1000" }
+    },
+    {
+      "name": "Filtro - comparação",
+      "request": { "method": "GET", "url": "{{baseUrl}}/api/products?estoqueMax=10" }
+    },
+    {
+      "name": "Filtro - regex",
+      "request": { "method": "GET", "url": "{{baseUrl}}/api/products?termo=USB" }
+    },
+    {
+      "name": "Filtro - OR",
+      "request": { "method": "GET", "url": "{{baseUrl}}/api/products?ativo=true&estoqueMax=0&modo=ou" }
+    },
+    {
+      "name": "Filtro - exists",
+      "request": { "method": "GET", "url": "{{baseUrl}}/api/products?somenteComDescricao=true" }
+    },
+    {
+      "name": "Atualizar com set e inc",
+      "request": {
+        "method": "PATCH",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"preco\": 950,\n  \"estoqueDelta\": -2,\n  \"descricao\": \"Monitor atualizado\"\n}" },
+        "url": "{{baseUrl}}/api/products/{{produtoId}}"
+      }
+    },
+    {
+      "name": "Relatório de estoque por categoria",
+      "request": { "method": "GET", "url": "{{baseUrl}}/api/reports/stock-by-category" },
+      "event": [{ "listen": "test", "script": { "exec": ["pm.test('HTTP 200 e array', () => { pm.response.to.have.status(200); pm.expect(pm.response.json()).to.be.an('array'); });"] } }]
+    },
+    {
+      "name": "Desativar produto",
+      "request": { "method": "DELETE", "url": "{{baseUrl}}/api/products/{{produtoId}}" },
+      "event": [{ "listen": "test", "script": { "exec": ["pm.test('Produto inativo', () => pm.expect(pm.response.json().ativo).to.eql(false));"] } }]
+    }
+  ]
+}
