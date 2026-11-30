@@ -1,5 +1,9 @@
 # Avaliação Prática — Banco de Dados Não Relacional (MongoDB)
 
+**Aluna:** Luiza Manchini
+
+**Turma:** 3DSM
+
 Repositório destinado aos estudantes do 3º semestre de Desenvolvimento de Software Multiplataforma.
 
 ## Template do projeto
