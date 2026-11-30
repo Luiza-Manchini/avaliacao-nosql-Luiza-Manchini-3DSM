@@ -10,6 +10,8 @@
 
 **Repositório individual:** `https://github.com/Luiza-Manchini/avaliacao-nosql-Luiza-Manchini-3DSM`
 
+> Nota de compatibilidade: a folha impressa usa o nome conceitual `quantidadeEstoque`; o template oficial fornecido pelo professor, incluindo seed, documentação e exemplos de requisição, usa o campo `estoque`. A implementação mantém `estoque` para permanecer compatível com o projeto-base.
+
 ## 1. API e CRUD
 
 Todos os testes abaixo foram executados contra `http://localhost:3000`, com a API conectada ao MongoDB local.
@@ -111,3 +113,17 @@ Confirmação no banco restaurado: coleções `categories` e `products`, com 4 c
 - `npm run build`: concluído sem erros.
 - `npm test`: teste HTTP do template e testes unitários de filtros/paginação.
 - Coleção Postman: `docs/avaliacao-nosql.postman_collection.json`.
+
+## 8. Checklist de conclusão do aluno
+
+- [x] Aplicação iniciada e conectada ao MongoDB.
+- [x] Documentos e relacionamento Product–Category compreendidos e implementados.
+- [x] Produto cadastrado, consultado, atualizado e excluído/desativado.
+- [x] Filtros de igualdade, comparação, intervalo, regex, operadores lógicos e `$exists` executados.
+- [x] Atualização com `$set` e `$inc` executada.
+- [x] Paginação com limite máximo e ordenação estável implementada.
+- [x] Relatório executado com Aggregation Framework.
+- [x] Credenciais protegidas, payloads validados e filtros limitados por lista permitida.
+- [x] `explain("executionStats")` executado e estatísticas interpretadas.
+- [x] Backup e restauração executados em bancos locais de teste.
+- [x] Repositório, código, coleção Postman, evidências e relatório PDF preparados para envio.
