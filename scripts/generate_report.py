@@ -76,11 +76,16 @@ doc.addPageTemplates([PageTemplate(id="main", frames=[frame], onPage=header_foot
 
 
 def p(text, style="BodyDV"):
+    text = text.replace("\n+", "\n")
     return Paragraph(text, styles[style])
 
 
 def table(data, widths, header=True):
-    t = Table(data, colWidths=widths, repeatRows=1 if header else 0, hAlign="LEFT")
+    wrapped = []
+    for row_index, row in enumerate(data):
+        style = "SmallWhiteDV" if header and row_index == 0 else "SmallDV"
+        wrapped.append([cell if not isinstance(cell, str) else p(cell, style) for cell in row])
+    t = Table(wrapped, colWidths=widths, repeatRows=1 if header else 0, hAlign="LEFT")
     commands = [
         ("FONTNAME", (0, 0), (-1, -1), "DejaVu"),
         ("FONTSIZE", (0, 0), (-1, -1), 7.8),
@@ -185,7 +190,7 @@ story.extend([
         ["Existencia", "somenteComDescricao=true", "$exists"],
     ], [30 * mm, 92 * mm, 49 * mm]),
     p("Paginacao", "H2DV"),
-    p("O teste <b>page=1&limit=100</b> retornou limit 50, confirmando o limite maximo. A ordenacao usa createdAt e _id para estabilidade. A paginacao por cursor seria preferivel em colecoes muito grandes ou com insercoes concorrentes."),
+    p("O teste <b>page=1&amp;limit=100</b> retornou limit 50, confirmando o limite maximo. A ordenacao usa createdAt e _id para estabilidade. A paginacao por cursor seria preferivel em colecoes muito grandes ou com insercoes concorrentes."),
     p("Atualizacao atomica", "H2DV"),
     p("O PATCH alterou preco de 899,90 para 950,00 e estoque de 10 para 8. Uma tentativa posterior de estoqueDelta -100 retornou HTTP 400, preservando o estoque valido."),
 ])
